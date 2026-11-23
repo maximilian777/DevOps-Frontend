@@ -1,0 +1,58 @@
+.account-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f2f5f7;
+}
+
+.account-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 350px;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.account-title {
+    margin: 0 0 15px;
+    text-align: center;
+    color: #333;
+}
+
+.account-container input,
+.account-container select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.account-container button {
+    padding: 10px;
+    background-color: #287f83;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.account-container button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+.account-container a {
+    text-align: center;
+    color: #287f83;
+    text-decoration: none;
+}
+
+.account-error {
+    color: red;
+    text-align: center;
+}

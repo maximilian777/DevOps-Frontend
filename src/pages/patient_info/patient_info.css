@@ -1,0 +1,116 @@
+
+.patients-container {
+    min-height: calc(100vh - 70px);
+    padding: 60px 8%;
+    box-sizing: border-box;
+    background-color: #f8fafc;
+}
+
+.patients-container h1 {
+    color: #1f2937;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.patients-description {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.patient-search-form {
+    display: flex;
+    gap: 12px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.patient-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.patient-search-form button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.patient-search-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.patients-error {
+    color: #dc2626;
+    margin-bottom: 20px;
+}
+
+.patient-results {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.patient-results h2,
+.selected-patient h2 {
+    color: #1f2937;
+    margin-bottom: 15px;
+}
+
+.patient-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.patient-result:hover {
+    border-color: #2563eb;
+}
+
+.patient-result.selected {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.patient-result span:first-child {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.patient-result-info {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.selected-patient {
+    margin-top: 35px;
+}
+
+.selected-patient-info {
+    max-width: 650px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.selected-patient-info p {
+    margin: 10px 0;
+    color: #475569;
+}
