@@ -19,7 +19,7 @@ export default function Profile() {
         async function fetchPatient() {
             if (!patientId) {
                 if (user) {
-                    setError("No patient ID found for this account.");
+                    setError("No patient ID found for this account");
                 }
 
                 setLoading(false);

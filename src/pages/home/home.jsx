@@ -34,15 +34,27 @@ export default function Home() {
                     )}
 
                     {(isDoctor || isStaff) && (
-                        <Link to="/patients" className="home-card">
-                            <h2>Patients</h2>
-                            <p>View and manage patient information andpatient records.</p>
-                        </Link>
+                        <>
+                            <Link to="/patients" className="home-card">
+                                <h2>Patient search</h2>
+                                <p>Search for patients</p>
+                            </Link>
+
+                            <Link to="/documents" className="home-card">
+                                <h2>Documents</h2>
+                                <p>Search and edit documents</p>
+                            </Link>
+
+                            <Link to="/doctor-search" className="home-card">
+                                <h2>Doctor Search</h2>
+                                <p>Search for doctors and conditions</p>
+                            </Link>
+                        </>
                     )}
 
                     <Link to="/messages" className="home-card">
                         <h2>Messages</h2>
-                        <p>Send messages</p>
+                        <p>View messages from patients</p>
                     </Link>
                 </section>
             </main>

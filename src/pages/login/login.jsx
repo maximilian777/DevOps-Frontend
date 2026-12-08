@@ -26,7 +26,7 @@ export default function Login() {
             console.error(error);
 
             if (error.message === "Failed to fetch") {
-                setError("Could not connect to the server.");
+                setError("Could not connect to the server");
             }
             else {
                 setError(error.message);

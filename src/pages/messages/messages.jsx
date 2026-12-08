@@ -39,7 +39,7 @@ export default function Messages() {
             setConversations(data);
         }
         catch (err) {
-            setError(err.message || "Could not load conversations.");
+            setError(err.message || "Could not load conversations");
         }
         finally {
             setLoading(false);
@@ -57,7 +57,7 @@ export default function Messages() {
             setMessages(data);
         }
         catch (err) {
-            setError(err.message || "Could not load messages.");
+            setError(err.message || "Could not load messages");
         }
     }
 
@@ -79,7 +79,7 @@ export default function Messages() {
             await openConversation(selectedConversation);
         }
         catch (err) {
-            setError(err.message || "Could not send message.");
+            setError(err.message || "Could not send message");
         }
     }
 

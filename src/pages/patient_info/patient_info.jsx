@@ -5,7 +5,17 @@ import Navbar from "../../components/navbar/navbar";
 import MedicalJournal from "../../components/medical_journal/medical_journal";
 import "./patient_info.css";
 
+const SEARCH_API = "http://localhost:8085";
+
 export default function PatientInfo() {
+    const [searchName, setSearchName] = useState("");
+    const [searchGender, setSearchGender] = useState("");
+    const [searchBirthDate, setSearchBirthDate] = useState("");
+    const [patients, setPatients] = useState([]);
+    const [selectedPatient, setSelectedPatient] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
     const storedUser = localStorage.getItem("loggedInUser");
 
     if (!storedUser) {
@@ -19,17 +29,11 @@ export default function PatientInfo() {
         return <Navigate to="/home" replace />;
     }
 
-    const [searchName, setSearchName] = useState("");
-    const [patients, setPatients] = useState([]);
-    const [selectedPatient, setSelectedPatient] = useState(null);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-
     async function searchPatients(event) {
         event.preventDefault();
 
-        if (!searchName.trim()) {
-            setError("Please enter a patient name.");
+        if (!searchName.trim() && !searchGender && !searchBirthDate) {
+            setError("One search filter needed");
             return;
         }
 
@@ -39,19 +43,33 @@ export default function PatientInfo() {
         setPatients([]);
 
         try {
+            const params = new URLSearchParams();
+
+            if (searchName.trim()) {
+                params.append("name", searchName.trim());
+            }
+
+            if (searchGender) {
+                params.append("gender", searchGender);
+            }
+
+            if (searchBirthDate) {
+                params.append("birthDate", searchBirthDate);
+            }
+
             const response = await fetch(
-                `http://localhost:8080/api/patients/search?name=${encodeURIComponent(searchName)}`
+                `${SEARCH_API}/api/search/patients?${params.toString()}`
             );
 
             if (!response.ok) {
-                throw new Error("Patients unsearchable");
+                throw new Error("Could not search for patients");
             }
 
             const data = await response.json();
             setPatients(data);
 
             if (data.length === 0) {
-                setError("No patients found.");
+                setError("No patients found");
             }
         } catch (err) {
             setError(err.message);
@@ -68,7 +86,7 @@ export default function PatientInfo() {
                 <h1>Patient Search</h1>
 
                 <p className="patients-description">
-                    Search for a patient and their personal medical journal
+                    Search for a patient using their name, gender or date of birth
                 </p>
 
                 <form className="patient-search-form" onSubmit={searchPatients}>
@@ -77,6 +95,21 @@ export default function PatientInfo() {
                         placeholder="Enter patient name"
                         value={searchName}
                         onChange={(event) => setSearchName(event.target.value)}
+                    />
+
+                    <select
+                        value={searchGender}
+                        onChange={(event) => setSearchGender(event.target.value)}
+                    >
+                        <option value="">All genders</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        value={searchBirthDate}
+                        onChange={(event) => setSearchBirthDate(event.target.value)}
                     />
 
                     <button type="submit" disabled={loading}>
@@ -103,7 +136,7 @@ export default function PatientInfo() {
                             >
                                 <span>{patient.name}</span>
                                 <span className="patient-result-info">
-                                    {patient.gender} · {patient.birthDate}
+                                    {patient.gender} | {patient.dateOfBirth || patient.birthDate}
                                 </span>
                             </button>
                         ))}
@@ -120,7 +153,7 @@ export default function PatientInfo() {
                             </p>
                             <p>
                                 <strong>Date of Birth:</strong>{" "}
-                                {selectedPatient.birthDate}
+                                {selectedPatient.dateOfBirth || selectedPatient.birthDate}
                             </p>
                             <p>
                                 <strong>Patient ID:</strong> {selectedPatient.id}

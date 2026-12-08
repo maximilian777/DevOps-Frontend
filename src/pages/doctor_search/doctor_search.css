@@ -1,0 +1,125 @@
+
+.doctor-search-container {
+  min-height: calc(100vh - 70px);
+  padding: 45px 8%;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
+
+.doctor-search-container h1 {
+  color: #1f2937;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.doctor-search-container > p {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.doctor-search-section {
+  max-width: 900px;
+  margin-bottom: 30px;
+  padding: 30px;
+  box-sizing: border-box;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.doctor-search-section h2 {
+  color: #1f2937;
+  font-size: 22px;
+  margin: 0 0 20px;
+}
+
+.doctor-search-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doctor-search-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.doctor-search-form button,
+.doctor-result button {
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.doctor-search-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.doctor-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.doctor-result h3 {
+  color: #1f2937;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.doctor-result p {
+  color: #64748b;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.doctor-search-error {
+  color: #dc2626;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .doctor-search-container {
+    padding: 35px 6%;
+  }
+
+  .doctor-search-section {
+    padding: 22px;
+  }
+
+  .doctor-result {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-search-form {
+    flex-direction: column;
+  }
+
+  .doctor-search-form input {
+    width: 100%;
+  }
+}

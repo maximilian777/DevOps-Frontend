@@ -157,7 +157,7 @@ export default function CreateAccount() {
             console.error("Error creating account:", error);
 
             if (error.message === "Failed to fetch") {
-                setMessage("Could not connect to the backend. Make sure the backend is running.");
+                setMessage("Could not connect to the backend");
             }
             else {
                 setMessage(error.message);

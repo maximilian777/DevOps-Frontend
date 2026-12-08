@@ -1,7 +1,9 @@
-const API_URL = "http://localhost:8080";
+
+const USER_API = "http://localhost:8081";
+const PRACTITIONER_API = "http://localhost:8083";
 
 export async function login(username, password) {
-    const response = await fetch(`${API_URL}/api/accounts/login`, {
+    const response = await fetch(`${USER_API}/api/accounts/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -18,7 +20,7 @@ export async function login(username, password) {
 }
 
 export async function getOrganizations(signal) {
-    const response = await fetch(`${API_URL}/api/doctors/organizations`, {
+    const response = await fetch(`${PRACTITIONER_API}/api/doctors/organizations`, {
         signal: signal
     });
 
@@ -30,7 +32,7 @@ export async function getOrganizations(signal) {
 }
 
 export async function getLocations(signal) {
-    const response = await fetch(`${API_URL}/api/doctors/locations`, {
+    const response = await fetch(`${PRACTITIONER_API}/api/doctors/locations`, {
         signal: signal
     });
 
@@ -42,7 +44,7 @@ export async function getLocations(signal) {
 }
 
 export async function createPatientAccount(accountData) {
-    const response = await fetch(`${API_URL}/api/accounts/patient`, {
+    const response = await fetch(`${USER_API}/api/accounts/patient`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -60,7 +62,7 @@ export async function createPatientAccount(accountData) {
 }
 
 export async function registerPractitioner(accountData) {
-    const response = await fetch(`${API_URL}/api/doctors/register`, {
+    const response = await fetch(`${PRACTITIONER_API}/api/doctors/register`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -71,7 +73,7 @@ export async function registerPractitioner(accountData) {
     const responseText = await response.text();
 
     if (!response.ok) {
-        throw new Error(responseText || `Account creation failed (${response.status}).`);
+        throw new Error(responseText || `Account creation failed (${response.status})`);
     }
 
     return responseText;

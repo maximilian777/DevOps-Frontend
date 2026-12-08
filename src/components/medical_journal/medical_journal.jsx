@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 import {
     getPatientRecord,
@@ -74,11 +75,9 @@ export default function MedicalJournal({ patientId }) {
 
             const data = await getPatientRecord(patientId);
             setRecord(data);
-        }
-        catch (err) {
+        } catch (err) {
             setError(err.message);
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
     }, [patientId]);
@@ -86,8 +85,7 @@ export default function MedicalJournal({ patientId }) {
     useEffect(() => {
         if (patientId) {
             fetchRecord();
-        }
-        else {
+        } else {
             setError("No patient ID provided.");
             setLoading(false);
         }
@@ -122,11 +120,9 @@ export default function MedicalJournal({ patientId }) {
             setFormMessage("Observation added successfully.");
 
             await fetchRecord();
-        }
-        catch (err) {
+        } catch (err) {
             setFormError(err.message);
-        }
-        finally {
+        } finally {
             setSavingObservation(false);
         }
     }
@@ -164,11 +160,9 @@ export default function MedicalJournal({ patientId }) {
             setFormMessage("Condition added successfully.");
 
             await fetchRecord();
-        }
-        catch (err) {
+        } catch (err) {
             setFormError(err.message);
-        }
-        finally {
+        } finally {
             setSavingCondition(false);
         }
     }
@@ -190,7 +184,7 @@ export default function MedicalJournal({ patientId }) {
                         <p><strong>Name:</strong> {item.name}</p>
                         <p><strong>Description:</strong> {item.description || "None"}</p>
                         <p><strong>Status:</strong> {item.status}</p>
-                        <p><strong>Diagnosed by:</strong> {item.diagnosedBy}</p>
+                        <p><strong>Diagnosed by user ID:</strong> {item.diagnosedByUserId}</p>
                     </>
                 )}
             />
@@ -202,7 +196,7 @@ export default function MedicalJournal({ patientId }) {
                 renderDetails={(item) => (
                     <>
                         <p><strong>Content:</strong> {item.content}</p>
-                        <p><strong>Recorded by:</strong> {item.createdBy}</p>
+                        <p><strong>Recorded by user ID:</strong> {item.createdByUserId}</p>
                     </>
                 )}
             />
@@ -214,9 +208,9 @@ export default function MedicalJournal({ patientId }) {
                 renderDetails={(item) => (
                     <>
                         <p><strong>Reason:</strong> {item.reason || "Not specified"}</p>
-                        <p><strong>Organization:</strong> {item.organization}</p>
-                        <p><strong>Location:</strong> {item.location}</p>
-                        <p><strong>Created by:</strong> {item.createdBy}</p>
+                        <p><strong>Organization ID:</strong> {item.organizationId}</p>
+                        <p><strong>Location ID:</strong> {item.locationId}</p>
+                        <p><strong>Created by user ID:</strong> {item.createdByUserId}</p>
                     </>
                 )}
             />
